@@ -1,0 +1,18 @@
+---
+import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import { AUTHOR, GITHUB_URL } from '../consts';
+import Layout from '../layouts/BlogPost.astro';
+---
+
+<Layout
+	title="소개"
+	description={`${AUTHOR}의 기술블로그 소개`}
+	pubDate={new Date('2026-12-15')}
+	heroImage={AboutHeroImage}
+>
+	<p>안녕하세요, 개발자 {AUTHOR}입니다. 공부하고 일하며 배운 것을 이곳에 기록해요.</p>
+	<ul>
+		<li>관심 분야: 여기에 적어 주세요</li>
+		<li>GitHub: <a href={GITHUB_URL}>{GITHUB_URL}</a></li>
+	</ul>
+</Layout>
