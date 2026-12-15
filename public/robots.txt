@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://silvertae.github.io/sitemap-index.xml

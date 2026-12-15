@@ -1,17 +1,22 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import { AUTHOR, GITHUB_URL } from '../consts';
-import Layout from '../layouts/BlogPost.astro';
+import SocialList from "@/components/SocialList.astro";
+import PageLayout from "@/layouts/Base.astro";
+
+const meta = {
+	description: "silvertae의 기술블로그 소개",
+	title: "소개",
+};
 ---
 
-<Layout
-	title="소개"
-	description={`${AUTHOR}의 기술블로그 소개`}
-	pubDate={new Date('2026-12-15')}
-	heroImage={AboutHeroImage}
->
-	<p>안녕하세요, 개발자 {AUTHOR}입니다. 공부하고 일하며 배운 것을 이곳에 기록해요.</p>
-	<ul>
-		<li>GitHub: <a href={GITHUB_URL}>{GITHUB_URL}</a></li>
-	</ul>
-</Layout>
+<PageLayout meta={meta}>
+	<h1 class="title mb-12">소개</h1>
+	<div class="prose prose-sm prose-cactus mb-8 max-w-none">
+		<p>안녕하세요, 개발자 silvertae입니다. 공부하고 일하며 배운 것을 이곳에 기록해요.</p>
+		<p>
+			이 블로그는 <a class="cactus-link" href="https://astro.build/" rel="noreferrer" target="_blank">Astro</a>와
+			<a class="cactus-link" href="https://github.com/chrismwilliams/astro-cactus" rel="noreferrer" target="_blank">Astro Cactus</a>
+			테마로 만들고 GitHub Pages에 배포해요.
+		</p>
+	</div>
+	<SocialList />
+</PageLayout>
