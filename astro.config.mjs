@@ -7,7 +7,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	// 4단계: 배포 주소. 개인 도메인을 쓰면 그 주소로 바꿔요(8단계).
-	site: 'https://USERNAME.github.io',
+	site: 'https://silvertae.github.io',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
