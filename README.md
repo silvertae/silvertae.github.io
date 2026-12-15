@@ -56,11 +56,16 @@ main 브랜치에 푸시하면 GitHub Actions가 1분쯤 뒤에 배포해요. �
 | 사이트 주소, 이름, 작성자, 설명, 메뉴, 날짜 형식 | `src/site.config.ts` |
 | GitHub 등 소셜 링크 | `src/components/SocialList.astro` |
 | 검색엔진 소유 확인 메타 태그 | `src/components/BaseHead.astro` |
-| 색상 | `src/styles/global.css` |
+| 색상, 폰트(`--font-sans`, `--font-mono`) | `src/styles/global.css` |
 | 예전 주소(/blog/...) 리다이렉트 | `astro.config.ts`의 `redirects` |
 | 자동 배포 | `.github/workflows/deploy.yml` |
 
 `robots.txt`와 `sitemap-index.xml`은 빌드할 때 자동으로 만들어져요.
+
+## 폰트
+
+- 본문: [Pretendard](https://github.com/orioncactus/pretendard)(OFL). npm 패키지 `pretendard`의 가변 폰트 동적 서브셋을 써서, 페이지에 쓰인 글자 범위만 내려받아요.
+- 코드: [D2Coding](https://github.com/naver/d2codingfont)(OFL)의 웹용 서브셋을 `public/fonts/blog-code/`에 넣었어요. 영문·기호 파일(36KB)은 항상 쓰고, 한글 파일(490KB)은 코드에 한글이 있을 때만 내려받아요. 라이선스에 따라 수정본 이름은 "Blog Code"예요.
 
 ## 개인 도메인(선택)
 

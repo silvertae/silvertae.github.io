@@ -3,6 +3,8 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
+/* 본문 폰트: Pretendard (가변 폰트, 페이지에 쓰인 글자 범위만 내려받는 동적 서브셋) */
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 /* tailwind to ignore satori generated og-image */
 @source not "../pages/og-image";
@@ -49,8 +51,31 @@
 	initial-value: oklch(55.27% 0.195 19.06);
 }
 
+/* 코드 폰트: D2Coding 서브셋(public/fonts/blog-code/README.md 참고)
+   영문·기호 파일(36KB)을 먼저 쓰고, 한글 파일은 코드에 한글이 있을 때만 내려받아요. */
+@font-face {
+	font-family: "Blog Code";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/blog-code/blog-code-latin-400.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F,
+		U+20AC, U+2122, U+2190-21FF, U+2200-22FF, U+2500-25FF, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Blog Code";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/blog-code/blog-code-hangul-400.woff2") format("woff2");
+	unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+3200-32FF, U+A960-A97F, U+AC00-D7FF,
+		U+FF00-FFEF;
+}
+
 /* you could refactor below to use light-dark(), depending on your target audience */
 @theme {
+	--font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+	--font-mono: "Blog Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--color-global-bg: oklch(98.48% 0 0);
 	--color-global-text: oklch(26.99% 0.0096 235.05);
 	--color-muted: oklch(44.6% 0.03 256.802);
