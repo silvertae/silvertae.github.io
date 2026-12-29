@@ -61,7 +61,8 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 			'"Blog Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
 		codeFontSize: "0.875rem",
 		codeLineHeight: "1.7142857rem",
-		codePaddingInline: "1rem",
+		// 폰에서는 안쪽 여백을 줄여 코드가 덜 잘리게 해요.
+		codePaddingInline: "clamp(0.75rem, 2.5vw, 1rem)",
 		frames: {
 			frameBoxShadowCssValue: "none",
 		},
@@ -80,8 +81,19 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	},
 	// One dark, one light theme => https://expressive-code.com/guides/themes/#available-themes
 	themes: ["dracula", "github-light"],
-	// 다크 코드 상자의 푸른 바탕을 블로그의 브라운 톤에 맞춰요.
+	// 코드 상자의 흰색·푸른색 바탕을 블로그의 크림·브라운 톤에 맞춰요.
 	customizeTheme(theme) {
+		if (theme.name === "github-light") {
+			theme.bg = "#f8f2ea";
+			theme.colors["editor.background"] = "#f8f2ea";
+			theme.colors["terminal.background"] = "#f8f2ea";
+			theme.colors["editorGroupHeader.tabsBackground"] = "#efe6da";
+			theme.colors["editorGroupHeader.tabsBorder"] = "#e2d6c7";
+			theme.colors["tab.activeBackground"] = "#f8f2ea";
+			theme.colors["titleBar.activeBackground"] = "#efe6da";
+			theme.colors["titleBar.border"] = "#e2d6c7";
+			return;
+		}
 		if (theme.name !== "dracula") return;
 		theme.bg = "#2a201a";
 		theme.colors["editor.background"] = "#2a201a";

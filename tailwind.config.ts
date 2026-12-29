@@ -20,7 +20,9 @@ export default {
 							borderLeftWidth: "0",
 						},
 						code: {
-							backgroundColor: "color-mix(in oklab, var(--color-global-text) 9%, transparent)",
+							backgroundColor: "color-mix(in oklab, var(--color-accent) 11%, transparent)",
+							boxDecorationBreak: "clone",
+							WebkitBoxDecorationBreak: "clone",
 							borderRadius: "4px",
 							fontWeight: "400",
 							overflowWrap: "anywhere",

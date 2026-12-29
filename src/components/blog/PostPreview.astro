@@ -11,7 +11,7 @@ const { heading: Tag = "h3", post } = Astro.props;
 const { description, draft, publishDate, tags, title } = post.data;
 ---
 
-<Tag class="text-accent-2 text-lg leading-snug font-semibold text-balance">
+<Tag class="text-accent-2 text-xl leading-snug font-semibold text-balance">
 	{draft && <span class="text-red-500">(초안) </span>}
 	<a
 		class="hover:decoration-link underline-offset-4 hover:underline hover:decoration-2"
@@ -26,7 +26,7 @@ const { description, draft, publishDate, tags, title } = post.data;
 			<ul aria-label="태그" class="flex flex-wrap gap-x-3" role="list">
 				{tags.map((tag) => (
 					<li>
-						<a class="hover:text-accent inline-block py-1" href={`/tags/${tag}/`}>
+						<a class="tap hover:text-accent inline-block py-1" href={`/tags/${tag}/`}>
 							#{tag}
 						</a>
 					</li>

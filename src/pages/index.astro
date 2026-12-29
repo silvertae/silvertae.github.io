@@ -31,16 +31,16 @@ const latestNotes = allNotes
 
 <PageLayout meta={{ title: "홈" }}>
 	<section>
-		<h1 class="title mb-4 text-3xl leading-tight">안녕하세요, silvertae입니다</h1>
+		<h1 class="page-title mb-4">안녕하세요, silvertae입니다</h1>
 		<p class="mb-3 leading-relaxed text-pretty">
-			공부하고 일하며 배운 것을 기록하는 기술블로그예요. 긴 글은 글에, 짧은 메모는 노트에 남겨요.
+			공부하고 일하며 배운 것을 기록하는 기술블로그예요. 자세한 기록은 글로, 짧은 메모는 노트로 남겨요.
 		</p>
 		<SocialList />
 	</section>
 	{
 		pinnedPosts.length > 0 && (
-			<section class="mt-14">
-				<h2 class="title mb-5 text-xl">고정된 글</h2>
+			<section class="mt-10 sm:mt-14">
+				<h2 class="text-accent mb-4 font-semibold">고정된 글</h2>
 				<ul class="space-y-8" role="list">
 					{pinnedPosts.map((p) => (
 						<li>
@@ -51,8 +51,13 @@ const latestNotes = allNotes
 			</section>
 		)
 	}
-	<section class="mt-14">
-		<h2 class="title text-accent mb-5 text-xl"><a class="underline-offset-4 hover:underline" href="/posts/">최근 글</a></h2>
+	<section class="mt-10 sm:mt-14">
+		<div class="mb-4 flex items-baseline justify-between gap-4">
+			<h2 class="text-accent font-semibold">최근 글</h2>
+			<a class="tap text-muted hover:text-accent text-sm" href="/posts/">
+				<span class="sr-only">글 </span>전체 보기 <span aria-hidden="true">→</span>
+			</a>
+		</div>
 		<ul class="space-y-8" role="list">
 			{
 				latestPosts.map((p) => (
@@ -65,10 +70,13 @@ const latestNotes = allNotes
 	</section>
 	{
 		latestNotes.length > 0 && (
-			<section class="mt-14">
-				<h2 class="title text-accent mb-5 text-xl">
-					<a class="underline-offset-4 hover:underline" href="/notes/">최근 노트</a>
-				</h2>
+			<section class="mt-10 sm:mt-14">
+				<div class="mb-4 flex items-baseline justify-between gap-4">
+					<h2 class="text-accent font-semibold">최근 노트</h2>
+					<a class="tap text-muted hover:text-accent text-sm" href="/notes/">
+						<span class="sr-only">노트 </span>전체 보기 <span aria-hidden="true">→</span>
+					</a>
+				</div>
 				<ul class="space-y-6" role="list">
 					{latestNotes.map((note) => (
 						<li>

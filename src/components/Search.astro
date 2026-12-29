@@ -16,4 +16,17 @@ import "@/styles/blocks/search.css";
 	baseUrl={`${import.meta.env.BASE_URL}`}
 	bundle-path={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/pagefind/`}></pagefind-config>
 <pagefind-modal-trigger id="search" class="ms-auto" hide-shortcut compact></pagefind-modal-trigger>
-<pagefind-modal></pagefind-modal>
+<pagefind-modal>
+	<pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>
+	<pagefind-modal-body>
+		<pagefind-summary default-message="글과 노트를 검색해요."></pagefind-summary>
+		<pagefind-results></pagefind-results>
+		{/* 검색 전이거나 결과가 없을 때만 보여요. (search.css) */}
+		<p class="search-links">
+			둘러보기: <a href="/posts/">글 목록</a>
+			<a href="/notes/">노트</a>
+			<a href="/tags/">태그</a>
+		</p>
+	</pagefind-modal-body>
+	<pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>
+</pagefind-modal>

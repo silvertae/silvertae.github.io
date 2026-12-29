@@ -3,6 +3,9 @@
 :root {
 	--pf-text-muted: var(--color-global-text);
 	--pf-background: var(--color-global-bg);
+	--pf-border: color-mix(in oklab, var(--color-muted) 30%, transparent);
+	--pf-hover: color-mix(in oklab, var(--color-global-text) 7%, transparent);
+	--pf-summary-font-size: 0.875rem;
 	--pf-border-focus: var(--color-accent-2);
 	--pf-outline-focus: var(--color-accent);
 	--pf-outline-offset: none;
@@ -21,8 +24,13 @@
 	justify-content: center;
 	align-items: center;
 	width: calc(var(--spacing) * 9);
-	height: calc(var(--spacing) * 9);
-	padding: 8px;
+	height: calc(var(--spacing) * 11);
+	padding: 0;
+
+	@media (width >= 360px) {
+		width: calc(var(--spacing) * 11);
+	}
+
 	accent-color: var(--color-accent);
 	border: 0;
 	border-radius: 0;
@@ -32,9 +40,6 @@
 			--pf-text-muted: var(--color-accent);
 			color: var(--color-accent);
 		}
-	}
-	&:focus-visible {
-		outline: auto;
 	}
 
 	.pf-trigger-icon {
@@ -85,8 +90,38 @@ dialog.pf-modal::backdrop {
 	}
 }
 
-.pf-keyboard-hints {
-	kbd {
-		color: var(--color-zinc-800);
+/* 데스크톱에서도 닫기 버튼을 보여 줘요. */
+.pf-modal-close {
+	display: flex;
+}
+
+.search-links {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 1rem;
+	font-size: 0.875rem;
+	color: var(--color-muted);
+
+	a {
+		padding-block: 0.625rem;
+		margin-block: -0.625rem;
+		color: var(--color-global-text);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+
+		&:hover {
+			color: var(--color-accent);
+		}
+	}
+
+	.pf-modal-body:has(.pf-result) & {
+		display: none;
+	}
+}
+
+/* 터치 기기에서는 키보드 안내가 숨겨지므로 빈 줄도 함께 숨겨요. */
+@media (hover: none) {
+	.pf-modal-footer {
+		display: none;
 	}
 }

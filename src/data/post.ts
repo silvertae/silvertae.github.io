@@ -1,4 +1,5 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { siteConfig } from "@/site.config";
 
 /** filter out draft posts based on the environment */
 export async function getAllPosts(): Promise<CollectionEntry<"post">[]> {
@@ -19,7 +20,12 @@ export async function getTagMeta(tag: string): Promise<CollectionEntry<"tag"> | 
  *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
  */
 export function groupPostsByYear(posts: CollectionEntry<"post">[]) {
-	return Object.groupBy(posts, (post) => post.data.publishDate.getFullYear().toString());
+	// 글에 표시되는 날짜와 같은 시간대로 묶어요. 안 그러면 1월 1일 아침 글이 지난해로 가요.
+	const year = new Intl.DateTimeFormat("en", {
+		timeZone: siteConfig.date.options.timeZone,
+		year: "numeric",
+	});
+	return Object.groupBy(posts, (post) => year.format(post.data.publishDate));
 }
 
 /** returns all tags created from posts (inc duplicate tags)

@@ -13,10 +13,10 @@ function currentState(path: string) {
 ---
 
 <header
-	class:list={["group relative mb-10 sm:mb-20 flex items-center", siteConfig.showLogo && "sm:ps-18"]}
+	class:list={["group relative mb-10 sm:mb-20 flex flex-wrap items-center sm:flex-nowrap", siteConfig.showLogo && "sm:ps-18"]}
 	id="main-header"
 >
-	<div class="flex sm:flex-col sm:items-start">
+	<div class="contents sm:flex sm:flex-col sm:items-start">
 		<a
 			aria-current={Astro.url.pathname === "/" ? "page" : false}
 			class="inline-flex items-center sm:relative sm:inline-block"
@@ -31,14 +31,14 @@ function currentState(path: string) {
 		</a>
 		<nav
 			aria-label="주 메뉴"
-			class="bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-muted/40 divide-y px-2 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-muted/40 sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0"
+			class="divide-muted/30 border-muted/30 order-last mt-3 hidden w-full flex-col divide-y border-y group-[.menu-open]:flex sm:order-none sm:-ms-4 sm:mt-1 sm:flex sm:w-auto sm:flex-row sm:divide-x sm:divide-y-0 sm:border-0"
 			id="navigation-menu"
 		>
 			{
 				menuLinks.map((link) => (
 					<a
 						aria-current={currentState(link.path)}
-						class="text-accent px-2 py-4 font-semibold underline-offset-6 hover:underline aria-[current]:underline aria-[current]:decoration-2 sm:px-4 sm:py-0"
+						class="text-accent py-3 font-semibold underline-offset-6 hover:underline aria-[current]:underline aria-[current]:decoration-2 sm:px-4 sm:py-0"
 						href={link.path}
 					>
 						{link.title}
@@ -49,11 +49,11 @@ function currentState(path: string) {
 	</div>
 	<Search />
 	<ThemeToggle />
-	<mobile-button class="flex">
+	<mobile-button class="-me-2 flex sm:me-0">
 		<button
 			aria-expanded="false"
 			aria-controls="navigation-menu"
-			class="group relative h-9 w-9 min-[360px]:ms-1 sm:invisible sm:hidden"
+			class="group relative h-11 w-9 cursor-pointer min-[360px]:w-11 sm:hidden"
 			id="toggle-navigation-menu"
 			type="button"
 		>
@@ -103,6 +103,8 @@ function currentState(path: string) {
 				if (headerEl) toggleClass(headerEl, "menu-open");
 				this.#menuOpen = !this.#menuOpen;
 				mobileButtonEl?.setAttribute("aria-expanded", this.#menuOpen.toString());
+				// 메뉴가 버튼보다 앞에 있어서, 열면 첫 메뉴로 바로 옮겨 줘요.
+				if (this.#menuOpen) headerEl.querySelector<HTMLAnchorElement>("nav a")?.focus();
 			};
 
 			mobileButtonEl?.addEventListener("click", toggleMenu);

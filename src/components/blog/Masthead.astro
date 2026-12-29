@@ -29,7 +29,7 @@ const {
 	)
 }
 {data.draft ? <span class="text-base text-red-500">(초안)</span> : null}
-<h1 class="title text-3xl leading-tight">
+<h1 class="page-title">
 	{data.title}
 </h1>
 <div class="text-muted mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -70,7 +70,7 @@ const {
 				<>
 					{/* prettier-ignore */}
 					<span class="contents">
-						<a class="cactus-link inline-block before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}><span class="sr-only">태그&nbsp;</span>{tag}
+						<a class="tap cactus-link inline-block before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}><span class="sr-only">태그&nbsp;</span>{tag}
 						</a>{i < data.tags.length - 1 && ", "}
 					</span>
 				</>

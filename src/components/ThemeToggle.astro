@@ -1,5 +1,5 @@
-<theme-toggle class="min-[360px]:ms-1 sm:ms-4">
-	<button class="hover:text-accent relative h-9 w-9 cursor-pointer p-2" type="button">
+<theme-toggle class="flex sm:-me-2">
+	<button class="hover:text-accent relative h-11 w-9 cursor-pointer min-[360px]:w-11" type="button">
 		<span class="sr-only">다크 모드</span>
 		<svg
 			aria-hidden="true"
@@ -53,7 +53,6 @@
 </theme-toggle>
 
 <script>
-	// Note that if you fire the theme-change event outside of this component, it will not be reflected in the button's aria-checked attribute. You will need to add an event listener if you want that.
 	import { rootInDarkMode } from "@/utils/domElement";
 
 	class ThemeToggle extends HTMLElement {
@@ -64,7 +63,12 @@
 			if (button) {
 				// set aria role value
 				button.setAttribute("role", "switch");
-				button.setAttribute("aria-checked", String(rootInDarkMode()));
+				const syncState = () => button.setAttribute("aria-checked", String(rootInDarkMode()));
+				syncState();
+				// 기기 설정이 바뀌거나 뒤로 가기로 돌아와 테마가 달라져도 상태를 맞춰요.
+				new MutationObserver(syncState).observe(document.documentElement, {
+					attributeFilter: ["data-theme"],
+				});
 
 				// button event
 				button.addEventListener("click", () => {
@@ -76,9 +80,6 @@
 					});
 					// dispatch event -> ThemeProvider.astro
 					document.dispatchEvent(themeChangeEvent);
-
-					// set the aria-checked attribute
-					button.setAttribute("aria-checked", String(rootInDarkMode()));
 				});
 			} else {
 				console.warn("Theme Toggle: No button found");

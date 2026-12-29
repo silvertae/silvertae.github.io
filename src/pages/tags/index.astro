@@ -12,13 +12,13 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-6">태그</h1>
+	<h1 class="page-title mb-6">태그</h1>
 	<ul class="space-y-4">
 		{
 			allTags.map(([tag, val]) => (
 				<li class="flex items-center gap-x-2">
 					<a
-						class="cactus-link inline-block"
+						class="tap cactus-link inline-block"
 						href={`/tags/${tag}/`}
 						title={`${tag} 태그가 달린 글 보기`}
 					>

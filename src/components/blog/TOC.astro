@@ -12,17 +12,21 @@ const { headings } = Astro.props;
 const toc = generateToc(headings);
 ---
 
-<details open data-toc class="lg:sticky lg:top-12 lg:order-2 lg:-me-32 lg:basis-64">
-	<summary class="title hover:marker:text-accent cursor-pointer text-lg">목차</summary>
-	<nav class="ms-4 lg:w-full">
-		<ol class="mt-4">
-			{toc.map((heading) => <TOCHeading heading={heading} />)}
-		</ol>
-	</nav>
-</details>
+<div class="xl:absolute xl:inset-y-0 xl:start-full xl:ms-8 xl:w-52">
+	<details open data-toc class="xl:sticky xl:top-12">
+		<summary class="title hover:marker:text-accent cursor-pointer text-lg">목차</summary>
+		<nav class="ms-4 xl:w-full">
+			<ol class="mt-4">
+				{toc.map((heading) => (
+					<TOCHeading heading={heading} />
+				))}
+			</ol>
+		</nav>
+	</details>
+</div>
 {/* 좁은 화면에서는 목차를 접어 본문이 먼저 보이게 해요. */}
 <script is:inline>
-	if (window.matchMedia("(width < 64rem)").matches) {
+	if (window.matchMedia("(width < 80rem)").matches) {
 		document.querySelector("[data-toc]")?.removeAttribute("open");
 	}
 </script>

@@ -1,4 +1,5 @@
 ---
+import Logo from "@/components/Logo.astro";
 import PageLayout from "@/layouts/Base.astro";
 
 const meta = {
@@ -8,6 +9,9 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-	<h1 class="title mb-4">페이지를 찾을 수 없어요</h1>
-	<p class="mb-8 leading-relaxed">주소가 바뀌었거나 없는 페이지예요. <a class="cactus-link" href="/posts/">글 목록</a>에서 찾아보세요.</p>
+	<Logo class="mb-6 h-24 w-24" />
+	<h1 class="page-title mb-4">페이지를 찾을 수 없어요</h1>
+	<p class="mb-8 leading-relaxed">
+		주소가 바뀌었거나 없는 페이지예요. <a class="cactus-link" href="/posts/">글 목록</a>에서 찾거나 <a class="cactus-link" href="/">홈</a>으로 가 보세요.
+	</p>
 </PageLayout>

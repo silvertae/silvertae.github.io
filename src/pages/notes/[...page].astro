@@ -43,16 +43,16 @@ const paginationProps = {
 
 <PageLayout meta={meta}>
 	<section>
-		<h1 class="title mb-8 flex items-center gap-3">
-			노트 <a class="text-accent" href="/notes/rss.xml" target="_blank">
+		<h1 class="page-title mb-8 flex items-center gap-3">
+			노트 <a class="tap text-accent" href="/notes/rss.xml" target="_blank">
 				<span class="sr-only">RSS 피드</span>
 				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
 			</a>
 		</h1>
-		<ul class="mt-6 space-y-8 text-start">
+		<ul class="divide-muted/30 divide-y text-start" role="list">
 			{
 				page.data.map((note) => (
-					<li class="">
+					<li class="py-8 first:pt-0">
 						<Note note={note} as="h2" isPreview />
 					</li>
 				))

@@ -13,10 +13,9 @@ const { Content } = await render(note);
 ---
 
 <article
-	class:list={[isPreview && "bg-global-text/5 grid rounded-md px-4 py-3"]}
 	data-pagefind-body={isPreview ? undefined : true}
 >
-	<Tag class="title" class:list={{ "text-lg": isPreview }}>
+	<Tag class={isPreview ? "text-accent-2 text-lg leading-snug font-semibold text-balance" : "page-title"}>
 		{
 			isPreview ? (
 				<a class="hover:decoration-link underline-offset-4 hover:underline hover:decoration-2" href={`/notes/${note.id}/`}>
@@ -30,7 +29,7 @@ const { Content } = await render(note);
 	<FormattedDate
 		class="text-muted mt-1 text-sm"
 		dateTimeOptions={{
-			hour: "2-digit",
+			hour: "numeric",
 			minute: "2-digit",
 			year: "numeric",
 			month: "long",
@@ -44,4 +43,11 @@ const { Content } = await render(note);
 	>
 		<Content />
 	</div>
+	{
+		!isPreview && (
+			<a class="tap text-muted hover:text-accent mt-12 inline-block" href="/notes/">
+				<span aria-hidden="true">←</span> 노트 목록
+			</a>
+		)
+	}
 </article>

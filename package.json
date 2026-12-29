@@ -8,7 +8,7 @@
 		"dev": "astro dev",
 		"start": "astro dev",
 		"build": "astro build --force",
-		"postbuild": "pagefind --site dist",
+		"postbuild": "node scripts/build-search.mjs",
 		"preview": "astro preview",
 		"check": "astro check && biome check",
 		"lint": "biome check --write",

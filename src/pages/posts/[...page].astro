@@ -60,8 +60,8 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 
 <PageLayout meta={meta}>
 	<div class="mb-8 flex items-center gap-3">
-		<h1 class="title">글</h1>
-		<a class="text-accent" href="/rss.xml" target="_blank">
+		<h1 class="page-title">글</h1>
+		<a class="tap text-accent" href="/rss.xml" target="_blank">
 			<span class="sr-only">RSS 피드</span>
 			<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
 		</a>
@@ -71,7 +71,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 			{
 				pinnedPosts.length > 0 && (
 					<section class="mb-16">
-						<h2 class="title mb-6 text-xl">고정된 글</h2>
+						<h2 class="text-accent mb-4 font-semibold">고정된 글</h2>
 						<ul class="space-y-8" role="list">
 							{pinnedPosts.map((p) => (
 								<li>
@@ -85,11 +85,11 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 			{
 				descYearKeys.map((yearKey) => (
 					<section class="mb-16">
-						<h2 id={`year-${yearKey}`} class="title text-lg">
-							<span class="sr-only">연도별 글</span>
+						<h2 id={`year-${yearKey}`} class="text-accent font-semibold">
+							<span class="sr-only">연도별 글 </span>
 							{yearKey}
 						</h2>
-						<ul class="mt-5 space-y-8 text-start">
+						<ul class="mt-4 space-y-8 text-start">
 							{groupedByYear[yearKey]?.map((p) => (
 								<li>
 									<PostPreview post={p} />
@@ -126,16 +126,16 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 					<ul class="flex flex-wrap gap-x-3 gap-y-2">
 						{uniqueTags.map((tag) => (
 							<li>
-								<a class="cactus-link flex items-center justify-center" href={`/tags/${tag}/`}>
+								<a class="tap cactus-link flex items-center justify-center" href={`/tags/${tag}/`}>
 									<span aria-hidden="true">#</span>
-									<span class="sr-only">태그별 글 보기</span>
+									<span class="sr-only">태그별 글 보기 </span>
 									{tag}
 								</a>
 							</li>
 						))}
 					</ul>
 					<span class="mt-4 block sm:text-end">
-						<a class="hover:text-accent inline-block py-1" href="/tags/">
+						<a class="tap hover:text-accent inline-block py-1" href="/tags/">
 							전체 보기 <span aria-hidden="true">→</span>
 							<span class="sr-only">태그</span>
 						</a>

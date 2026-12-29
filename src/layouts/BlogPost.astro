@@ -5,6 +5,8 @@ import Masthead from "@/components/blog/Masthead.astro";
 import TOC from "@/components/blog/TOC.astro";
 import WebMentions from "@/components/blog/webmentions/index.astro";
 
+import { getAllPosts } from "@/data/post";
+import { collectionDateSort } from "@/utils/date";
 import BaseLayout from "./Base.astro";
 
 interface Props {
@@ -17,6 +19,12 @@ const socialImage = ogImage ?? `/og-image/${post.id}.png`;
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
 const { headings, remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
+
+// 글 끝에서 이어 읽을 글. 최신 글이 앞에 있어요.
+const posts = (await getAllPosts()).sort(collectionDateSort);
+const position = posts.findIndex(({ id }) => id === post.id);
+const newer = posts[position - 1];
+const older = posts[position + 1];
 ---
 
 <BaseLayout
@@ -28,19 +36,47 @@ const readingTime: string = remarkPluginFrontmatter.readingTime;
 	}}
 >
 	<article class="grow break-words" data-pagefind-body>
-		<div id="blog-hero" class="mb-10"><Masthead content={post} readingTime={readingTime} /></div>
-		<div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+		<div id="blog-hero" class="mb-7 sm:mb-10"><Masthead content={post} readingTime={readingTime} /></div>
+		<div class="relative flex flex-col gap-6">
 			{!!headings.length && <TOC headings={headings} />}
 			<div
-				class="prose prose-base prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-muted prose-headings:hover:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
+				class="prose prose-base prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-5 prose-headings:before:text-accent prose-headings:before:opacity-0 prose-headings:hover:before:opacity-100 prose-headings:focus-within:before:opacity-100 sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none"
 			>
 				<slot />
 				<WebMentions />
 			</div>
 		</div>
 	</article>
+	<nav aria-label="이어 읽기" class="border-muted/30 mt-14 border-t pt-6">
+		{
+			(newer || older) && (
+				<ul class="mb-6 grid gap-6 sm:grid-cols-2" role="list">
+					{older && (
+						<li>
+							<span class="text-muted text-sm">이전 글</span>
+							<a class="text-accent-2 hover:text-accent block font-semibold" href={`/posts/${older.id}/`}>
+								{older.data.title}
+							</a>
+						</li>
+					)}
+					{newer && (
+						<li class="sm:col-start-2 sm:text-end">
+							<span class="text-muted text-sm">다음 글</span>
+							<a class="text-accent-2 hover:text-accent block font-semibold" href={`/posts/${newer.id}/`}>
+								{newer.data.title}
+							</a>
+						</li>
+					)}
+				</ul>
+			)
+		}
+		<div class="text-muted flex justify-between gap-4">
+			<a class="tap hover:text-accent" href="/posts/"><span aria-hidden="true">←</span> 글 목록</a>
+			<a class="tap hover:text-accent" href="/rss.xml">RSS로 새 글 받기</a>
+		</div>
+	</nav>
 	<button
-		class="hover:border-link fixed end-4 bottom-8 z-90 flex h-10 w-10 invisible translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all transition-discrete duration-300 data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12 dark:bg-zinc-700"
+		class="hover:border-link text-accent-2 fixed end-4 bottom-8 z-90 flex h-11 w-11 invisible translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-[color-mix(in_oklab,var(--color-accent)_18%,var(--color-global-bg))] text-3xl opacity-0 transition-all transition-discrete duration-300 data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-8 sm:h-12 sm:w-12"
 		data-show="false"
 		id="to-top-btn"
 	>
