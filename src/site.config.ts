@@ -80,5 +80,15 @@ export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
 	},
 	// One dark, one light theme => https://expressive-code.com/guides/themes/#available-themes
 	themes: ["dracula", "github-light"],
+	// 다크 코드 상자의 푸른 바탕을 블로그의 브라운 톤에 맞춰요.
+	customizeTheme(theme) {
+		if (theme.name !== "dracula") return;
+		theme.bg = "#2a201a";
+		theme.colors["editor.background"] = "#2a201a";
+		theme.colors["terminal.background"] = "#2a201a";
+		theme.colors["editorGroupHeader.tabsBackground"] = "#1a130e";
+		theme.colors["tab.activeBackground"] = "#2a201a";
+		theme.colors["titleBar.activeBackground"] = "#1a130e";
+	},
 	useThemedScrollbars: false,
 };

@@ -41,7 +41,7 @@ export default defineConfig({
 			name: siteConfig.title,
 			description: siteConfig.description,
 			lang: siteConfig.lang,
-			icon: "public/icon.svg", // the source for generating favicon & icons
+			// 아이콘은 public/에 있는 파일을 그대로 써요. (탭: 단순한 곰, 앱: 원본 곰 + 크림색 바탕)
 			icons: [
 				{
 					src: "icons/apple-touch-icon.png", // used in src/components/BaseHead.astro L:26
@@ -60,8 +60,8 @@ export default defineConfig({
 				},
 			],
 			start_url: "/",
-			background_color: "#1d1f21",
-			theme_color: "#2bbc8a",
+			background_color: "#fbf3e6",
+			theme_color: "#c67735",
 			display: "standalone",
 			config: {
 				insertFaviconLinks: false,
