@@ -119,12 +119,29 @@
 			--color-quote var(--color-mode-transition-duration) var(--color-mode-transition-easing);
 	}
 
+	body {
+		/* 한글이 단어 중간에서 끊기지 않게 하고, 긴 주소·영문은 넘치지 않게 해요. */
+		word-break: keep-all;
+		overflow-wrap: anywhere;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+
+	::selection {
+		background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+	}
+
 	:target {
 		scroll-margin-block: 5ex;
 	}
 
-	@view-transition {
-		navigation: auto;
+	@media (prefers-reduced-motion: no-preference) {
+		@view-transition {
+			navigation: auto;
+		}
 	}
 
 	/* Astro image responsive styles, modified from -> https://docs.astro.build/en/guides/images/#responsive-image-styles */
@@ -149,11 +166,12 @@
 	}
 
 	.title {
-		@apply text-accent-2 text-2xl font-semibold;
+		@apply text-accent-2 text-2xl font-semibold text-balance;
 	}
 }
 
 @utility prose {
+	text-wrap: pretty;
 	--tw-prose-body: var(--color-global-text);
 	--tw-prose-bold: var(--color-global-text);
 	--tw-prose-bullets: var(--color-global-text);

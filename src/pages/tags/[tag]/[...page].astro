@@ -52,7 +52,7 @@ const paginationProps = {
 ---
 
 <PageLayout meta={meta}>
-	<nav class="mb-8" aria-label="Breadcrumbs">
+	<nav class="mb-8" aria-label="현재 위치">
 		<ul class="flex items-center">
 			<li class="flex items-center">
 				<a class="text-accent" href="/tags/">태그</a>
@@ -62,15 +62,15 @@ const paginationProps = {
 		</ul>
 	</nav>
 	<h1 class="title capitalize">{tagMeta?.data.title ?? `#${tag}`}</h1>
-	<div class="prose prose-base prose-cactus mb-16 max-w-none">
+	<div class="prose prose-base prose-cactus mt-2 mb-12 max-w-none">
 		{tagMeta?.data.description && <p>{tagMeta.data.description}</p>}
 		{TagContent && <TagContent />}
 	</div>
-	<ul class="space-y-4">
+	<ul class="space-y-8">
 		{
 			page.data.map((p) => (
-				<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-					<PostPreview as="h2" post={p} />
+				<li>
+					<PostPreview heading="h2" post={p} />
 				</li>
 			))
 		}

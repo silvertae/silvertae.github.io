@@ -13,27 +13,26 @@ const socialLinks: {
 	name: string;
 }[] = [
 	{
-		friendlyName: "Github",
+		friendlyName: "GitHub",
 		link: "https://github.com/silvertae",
 		name: "mdi:github",
 	},
 ];
 ---
 
-<div class="flex flex-wrap items-end gap-x-2">
-	<p>찾아오는 곳</p>
-	<ul class="flex flex-1 items-center gap-x-2 sm:flex-initial">
+<div>
+	<ul class="flex flex-wrap items-center gap-x-4" role="list">
 		{
 			socialLinks.map(({ friendlyName, isWebmention, link, name }) => (
 				<li class="flex">
 					<a
-						class="hover:text-link inline-block"
+						class="hover:text-accent inline-flex items-center gap-x-2 py-2 underline-offset-4 hover:underline"
 						href={link}
 						rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
 						target="_blank"
 					>
-						<Icon aria-hidden="true" class="h-8 w-8" focusable="false" name={name} />
-						<span class="sr-only">{friendlyName}</span>
+						<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name={name} />
+						{friendlyName}
 					</a>
 				</li>
 			))

@@ -13,13 +13,13 @@ const { Content } = await render(note);
 ---
 
 <article
-	class:list={[isPreview && "bg-global-text/5 inline-grid rounded-md px-4 py-3"]}
-	data-pagefind-body={isPreview ? false : true}
+	class:list={[isPreview && "bg-global-text/5 grid rounded-md px-4 py-3"]}
+	data-pagefind-body={isPreview ? undefined : true}
 >
-	<Tag class="title" class:list={{ "text-base": isPreview }}>
+	<Tag class="title" class:list={{ "text-lg": isPreview }}>
 		{
 			isPreview ? (
-				<a class="cactus-link" href={`/notes/${note.id}/`}>
+				<a class="hover:decoration-link underline-offset-4 hover:underline hover:decoration-2" href={`/notes/${note.id}/`}>
 					{note.data.title}
 				</a>
 			) : (
@@ -28,6 +28,7 @@ const { Content } = await render(note);
 		}
 	</Tag>
 	<FormattedDate
+		class="text-muted mt-1 text-sm"
 		dateTimeOptions={{
 			hour: "2-digit",
 			minute: "2-digit",
@@ -38,7 +39,7 @@ const { Content } = await render(note);
 		date={note.data.publishDate}
 	/>
 	<div
-		class="prose prose-base prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
+		class="prose prose-base prose-cactus mt-3 max-w-none [&>p:last-of-type]:mb-0"
 		class:list={{ "line-clamp-6": isPreview }}
 	>
 		<Content />

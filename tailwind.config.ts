@@ -20,8 +20,18 @@ export default {
 							borderLeftWidth: "0",
 						},
 						code: {
-							border: "1px dotted #666",
-							borderRadius: "2px",
+							backgroundColor: "color-mix(in oklab, var(--color-global-text) 9%, transparent)",
+							borderRadius: "4px",
+							fontWeight: "400",
+							overflowWrap: "anywhere",
+							padding: "0.125em 0.3em",
+						},
+						// 인라인 코드 앞뒤에 백틱 문자를 붙이는 기본값을 꺼요.
+						"code::before": {
+							content: "none",
+						},
+						"code::after": {
+							content: "none",
 						},
 						kbd: {
 							"&:where([data-theme='dark'], [data-theme='dark'] *)": {

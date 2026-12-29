@@ -1,21 +1,37 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import type { HTMLTag, Polymorphic } from "astro/types";
 import FormattedDate from "@/components/FormattedDate.astro";
 
-type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
+interface Props {
+	heading?: "h2" | "h3";
 	post: CollectionEntry<"post">;
-	withDesc?: boolean;
-};
+}
 
-const { as: Tag = "div", post, withDesc = false } = Astro.props;
+const { heading: Tag = "h3", post } = Astro.props;
+const { description, draft, publishDate, tags, title } = post.data;
 ---
 
-<FormattedDate class="text-muted min-w-30 font-semibold" date={post.data.publishDate} />
-<Tag>
-	{post.data.draft && <span class="text-red-500">(Draft) </span>}
-	<a class="cactus-link" href={`/posts/${post.id}/`}>
-		{post.data.title}
-	</a>
+<Tag class="text-accent-2 text-lg leading-snug font-semibold text-balance">
+	{draft && <span class="text-red-500">(초안) </span>}
+	<a
+		class="hover:decoration-link underline-offset-4 hover:underline hover:decoration-2"
+		href={`/posts/${post.id}/`}>{title}</a
+	>
 </Tag>
-{withDesc && <q class="line-clamp-3 italic">{post.data.description}</q>}
+<p class="mt-1 line-clamp-3 leading-relaxed text-pretty">{description}</p>
+<div class="text-muted mt-2 flex flex-wrap items-center gap-x-3 text-sm">
+	<FormattedDate date={publishDate} />
+	{
+		tags.length > 0 && (
+			<ul aria-label="태그" class="flex flex-wrap gap-x-3" role="list">
+				{tags.map((tag) => (
+					<li>
+						<a class="hover:text-accent inline-block py-1" href={`/tags/${tag}/`}>
+							#{tag}
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</div>

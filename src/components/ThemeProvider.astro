@@ -22,10 +22,6 @@
 		}
 
 		root.setAttribute("data-theme", newTheme);
-
-		if (typeof localStorage !== "undefined") {
-			localStorage.setItem("theme", newTheme);
-		}
 	}
 
 	// initial setup
@@ -41,8 +37,12 @@
 	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
 	document.addEventListener("theme-change", (e) => {
 		setTheme(e.detail.theme);
+		// 직접 고른 테마만 저장해요. 고르지 않았으면 기기 설정을 계속 따라가요.
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", e.detail.theme);
+		}
 	});
 
 	// listen for prefers-color-scheme change.
-	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+	lightModePref.addEventListener("change", () => setTheme(getUserPref()));
 </script>

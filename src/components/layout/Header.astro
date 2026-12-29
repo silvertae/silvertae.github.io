@@ -3,10 +3,16 @@ import Search from "@/components/Search.astro";
 import ThemeToggle from "@/components/ThemeToggle.astro";
 import { menuLinks } from "@/site.config";
 import { siteConfig } from "../../site.config";
+
+/** 지금 보는 메뉴를 표시해요. 글 하나를 읽는 중이면 "글"이 표시돼요. */
+function currentState(path: string) {
+	if (Astro.url.pathname === path) return "page";
+	return path !== "/" && Astro.url.pathname.startsWith(path) ? "true" : undefined;
+}
 ---
 
 <header
-	class:list={["group relative mb-28 flex items-center", siteConfig.showLogo && "sm:ps-18"]}
+	class:list={["group relative mb-10 sm:mb-20 flex items-center", siteConfig.showLogo && "sm:ps-18"]}
 	id="main-header"
 >
 	<div class="flex sm:flex-col sm:items-start">
@@ -19,7 +25,7 @@ import { siteConfig } from "../../site.config";
 				siteConfig.showLogo && (
 					<svg
 						aria-hidden="true"
-						class="me-3 h-10 w-6 sm:absolute sm:-inset-s-18 sm:me-0 sm:h-20 sm:w-12"
+						class="me-2 h-10 w-6 sm:absolute sm:-inset-s-18 sm:me-0 sm:h-20 sm:w-12"
 						fill="none"
 						focusable="false"
 						viewBox="0 0 272 480"
@@ -43,15 +49,15 @@ import { siteConfig } from "../../site.config";
 			<span class="text-accent-2 text-xl font-bold sm:text-2xl">{siteConfig.title}</span>
 		</a>
 		<nav
-			aria-label="Main"
-			class="bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-y px-2 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0"
+			aria-label="주 메뉴"
+			class="bg-global-bg absolute -inset-x-4 top-12 hidden flex-col divide-muted/40 divide-y px-2 py-4 group-[.menu-open]:z-50 group-[.menu-open]:flex sm:static sm:z-auto sm:-ms-4 sm:mt-1 sm:flex sm:flex-row sm:divide-muted/40 sm:divide-x sm:divide-y-0 sm:bg-transparent sm:p-0"
 			id="navigation-menu"
 		>
 			{
 				menuLinks.map((link) => (
 					<a
-						aria-current={Astro.url.pathname === link.path ? "page" : false}
-						class="text-accent px-2 py-4 font-semibold sm:px-4 sm:py-0 sm:underline-offset-2 sm:hover:underline"
+						aria-current={currentState(link.path)}
+						class="text-accent px-2 py-4 font-semibold underline-offset-6 hover:underline aria-[current]:underline aria-[current]:decoration-2 sm:px-4 sm:py-0"
 						href={link.path}
 					>
 						{link.title}
@@ -62,18 +68,18 @@ import { siteConfig } from "../../site.config";
 	</div>
 	<Search />
 	<ThemeToggle />
-	<mobile-button>
+	<mobile-button class="flex">
 		<button
 			aria-expanded="false"
-			aria-haspopup="menu"
-			class="group relative ms-4 h-7 w-7 sm:invisible sm:hidden"
+			aria-controls="navigation-menu"
+			class="group relative h-9 w-9 min-[360px]:ms-1 sm:invisible sm:hidden"
 			id="toggle-navigation-menu"
 			type="button"
 		>
-			<span class="sr-only">메뉴 열기</span>
+			<span class="sr-only">메뉴</span>
 			<svg
 				aria-hidden="true"
-				class="absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transition-all group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
+				class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 transition-all group-aria-expanded:scale-0 group-aria-expanded:opacity-0"
 				fill="none"
 				focusable="false"
 				id="line-svg"
@@ -87,7 +93,7 @@ import { siteConfig } from "../../site.config";
 			</svg>
 			<svg
 				aria-hidden="true"
-				class="text-accent absolute start-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
+				class="text-accent absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all group-aria-expanded:scale-100 group-aria-expanded:opacity-100"
 				fill="none"
 				focusable="false"
 				id="cross-svg"
@@ -112,10 +118,17 @@ import { siteConfig } from "../../site.config";
 			const headerEl = document.getElementById("main-header")!;
 			const mobileButtonEl = this.querySelector<HTMLButtonElement>("button");
 
-			mobileButtonEl?.addEventListener("click", () => {
+			const toggleMenu = () => {
 				if (headerEl) toggleClass(headerEl, "menu-open");
 				this.#menuOpen = !this.#menuOpen;
-				mobileButtonEl.setAttribute("aria-expanded", this.#menuOpen.toString());
+				mobileButtonEl?.setAttribute("aria-expanded", this.#menuOpen.toString());
+			};
+
+			mobileButtonEl?.addEventListener("click", toggleMenu);
+			headerEl.addEventListener("keydown", (e) => {
+				if (e.key !== "Escape" || !this.#menuOpen) return;
+				toggleMenu();
+				mobileButtonEl?.focus();
 			});
 		}
 	}
