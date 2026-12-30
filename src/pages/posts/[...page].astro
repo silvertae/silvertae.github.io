@@ -3,10 +3,12 @@ import type { CollectionEntry } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
 import PostPreview from "@/components/blog/PostPreview.astro";
+import PagePosition from "@/components/PagePosition.astro";
 import Pagination from "@/components/Paginator.astro";
-import { getAllPosts, getUniqueTags, groupPostsByYear } from "@/data/post";
+import { getAllPosts, getPostYear, getUniqueTagsWithCount, groupPostsByYear } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
+import { getPagedTitle } from "@/utils/pagination";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const MAX_POSTS_PER_PAGE = 10;
@@ -14,7 +16,9 @@ export const getStaticPaths = (async ({ paginate }) => {
 	const MAX_PINNED_POSTS = 3;
 	const allPosts = await getAllPosts();
 	const allPostsByDate = allPosts.sort(collectionDateSort);
-	const uniqueTags = getUniqueTags(allPosts).slice(0, MAX_TAGS);
+	const topTags = getUniqueTagsWithCount(allPosts)
+		.slice(0, MAX_TAGS)
+		.map(([tag]) => tag);
 	const pinnedPosts = allPostsByDate
 		.values()
 		.filter((p) => p.data.pinned)
@@ -22,40 +26,30 @@ export const getStaticPaths = (async ({ paginate }) => {
 		.toArray();
 	return paginate(allPostsByDate, {
 		pageSize: MAX_POSTS_PER_PAGE,
-		props: { uniqueTags, pinnedPosts },
+		props: { allPostsByDate, topTags, pinnedPosts },
 	});
 }) satisfies GetStaticPaths;
 
 interface Props {
 	page: Page<CollectionEntry<"post">>;
-	uniqueTags: string[];
+	allPostsByDate: CollectionEntry<"post">[];
+	topTags: string[];
 	pinnedPosts: CollectionEntry<"post">[];
 }
 
-const { page, uniqueTags, pinnedPosts } = Astro.props;
+const { allPostsByDate, page, topTags, pinnedPosts } = Astro.props;
 
 const meta = {
 	description: "지금까지 쓴 글 모음",
-	title: "글",
-};
-
-const paginationProps = {
-	...(page.url.prev && {
-		prevUrl: {
-			text: "← 이전 페이지",
-			url: page.url.prev,
-		},
-	}),
-	...(page.url.next && {
-		nextUrl: {
-			text: "다음 페이지 →",
-			url: page.url.next,
-		},
-	}),
+	title: getPagedTitle("글", page),
 };
 
 const groupedByYear = groupPostsByYear(page.data);
 const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
+
+// 앞쪽의 마지막 글과 같은 해로 시작하면 "(이어서)"를 붙여요.
+const previousPost = allPostsByDate[page.start - 1];
+const continuedYear = previousPost && getPostYear(previousPost);
 ---
 
 <PageLayout meta={meta}>
@@ -65,11 +59,22 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 			<span class="sr-only">RSS 피드</span>
 			<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
 		</a>
+		<div class="ms-auto flex items-center gap-4">
+			{/* 폰에서는 태그 상자가 맨 아래에 있어서, 위에서 바로 갈 수 있게 해요. */}
+			{
+				topTags.length > 0 && (
+					<a class="tap cactus-link text-sm sm:hidden" href="/tags/">
+						태그
+					</a>
+				)
+			}
+			<PagePosition page={page} />
+		</div>
 	</div>
 	<div class="grid sm:grid-cols-[3fr_1fr] sm:gap-x-8 sm:gap-y-16">
 		<div>
 			{
-				pinnedPosts.length > 0 && (
+				page.currentPage === 1 && pinnedPosts.length > 0 && (
 					<section class="mb-16">
 						<h2 class="text-accent mb-4 font-semibold">고정된 글</h2>
 						<ul class="space-y-8" role="list">
@@ -88,6 +93,9 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 						<h2 id={`year-${yearKey}`} class="text-accent font-semibold">
 							<span class="sr-only">연도별 글 </span>
 							{yearKey}
+							{yearKey === continuedYear && (
+								<span class="text-muted ms-1 text-sm font-normal">(이어서)</span>
+							)}
 						</h2>
 						<ul class="mt-4 space-y-8 text-start">
 							{groupedByYear[yearKey]?.map((p) => (
@@ -99,11 +107,11 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 					</section>
 				))
 			}
-			<Pagination {...paginationProps} />
+			<Pagination page={page} />
 		</div>
 		{
-			!!uniqueTags.length && (
-				<aside>
+			!!topTags.length && (
+				<aside class="mt-12 sm:mt-0">
 					<h2 class="title mb-4 flex items-center gap-1 text-lg">
 						<svg
 							aria-hidden="true"
@@ -123,8 +131,8 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 						</svg>
 						태그
 					</h2>
-					<ul class="flex flex-wrap gap-x-3 gap-y-2">
-						{uniqueTags.map((tag) => (
+					<ul class="flex flex-wrap gap-x-3 gap-y-3 [--tap-y:--spacing(1.5)]">
+						{topTags.map((tag) => (
 							<li>
 								<a class="tap cactus-link flex items-center justify-center" href={`/tags/${tag}/`}>
 									<span aria-hidden="true">#</span>

@@ -48,10 +48,10 @@ const {
 </div>
 {
 	!!data.tags?.length && (
-		<div class="mt-2">
+		<div class="mt-2 flex items-start gap-x-1">
 			<svg
 				aria-hidden="true"
-				class="me-1 inline-block h-5 w-5"
+				class="mt-0.5 h-5 w-5 shrink-0"
 				fill="none"
 				focusable="false"
 				stroke="var(--color-muted)"
@@ -66,15 +66,21 @@ const {
 				<path d="M17.573 18.407l2.834 -2.834a2.025 2.025 0 0 0 0 -2.864l-7.117 -7.116" />
 				<path d="M6 9h-.01" />
 			</svg>
-			{data.tags.map((tag, i) => (
-				<>
-					{/* prettier-ignore */}
-					<span class="contents">
-						<a class="tap cactus-link inline-block before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}><span class="sr-only">태그&nbsp;</span>{tag}
-						</a>{i < data.tags.length - 1 && ", "}
-					</span>
-				</>
-			))}
+			<ul
+				aria-label="태그"
+				class="flex flex-wrap gap-x-3 gap-y-3 [--tap-y:--spacing(1.5)]"
+				data-pagefind-meta="tags[data-tags]"
+				data-tags={data.tags.join(" ")}
+				role="list"
+			>
+				{data.tags.map((tag) => (
+					<li>
+						<a class="tap cactus-link" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}>
+							#{tag}
+						</a>
+					</li>
+				))}
+			</ul>
 		</div>
 	)
 }

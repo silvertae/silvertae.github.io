@@ -1,0 +1,23 @@
+---
+import type { Page } from "astro";
+
+interface Props {
+	page: Page;
+}
+
+const {
+	page: { currentPage, lastPage },
+} = Astro.props;
+---
+
+{/* 목록이 한 쪽뿐이면 보여 주지 않아요. */}
+{
+	lastPage > 1 && (
+		<p class="text-muted text-sm whitespace-nowrap tabular-nums">
+			<span class="sr-only">전체 {lastPage}쪽 중 {currentPage}쪽</span>
+			<span aria-hidden="true">
+				{currentPage} / {lastPage}쪽
+			</span>
+		</p>
+	)
+}

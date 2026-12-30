@@ -13,18 +13,18 @@ const meta = {
 
 <PageLayout meta={meta}>
 	<h1 class="page-title mb-6">태그</h1>
-	<ul class="space-y-4">
+	<ul class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
 		{
 			allTags.map(([tag, val]) => (
-				<li class="flex items-center gap-x-2">
+				<li class="flex items-baseline gap-x-2">
 					<a
-						class="tap cactus-link inline-block"
+						class="tap cactus-link min-w-0"
 						href={`/tags/${tag}/`}
 						title={`${tag} 태그가 달린 글 보기`}
 					>
 						&#35;{tag}
 					</a>
-					<span class="text-muted text-sm">
+					<span class="text-muted shrink-0 text-sm">
 						{val}개
 					</span>
 				</li>

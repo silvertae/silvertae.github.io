@@ -16,16 +16,21 @@ export async function getTagMeta(tag: string): Promise<CollectionEntry<"tag"> | 
 	return tagEntries[0];
 }
 
+const yearFormat = new Intl.DateTimeFormat("en", {
+	timeZone: siteConfig.date.options.timeZone,
+	year: "numeric",
+});
+
+/** 글에 표시되는 날짜와 같은 시간대의 연도예요. 안 그러면 1월 1일 아침 글이 지난해로 가요. */
+export function getPostYear(post: CollectionEntry<"post">) {
+	return yearFormat.format(post.data.publishDate);
+}
+
 /** groups posts by year (based on option siteConfig.sortPostsByUpdatedDate), using the year as the key
  *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
  */
 export function groupPostsByYear(posts: CollectionEntry<"post">[]) {
-	// 글에 표시되는 날짜와 같은 시간대로 묶어요. 안 그러면 1월 1일 아침 글이 지난해로 가요.
-	const year = new Intl.DateTimeFormat("en", {
-		timeZone: siteConfig.date.options.timeZone,
-		year: "numeric",
-	});
-	return Object.groupBy(posts, (post) => year.format(post.data.publishDate));
+	return Object.groupBy(posts, getPostYear);
 }
 
 /** returns all tags created from posts (inc duplicate tags)
@@ -43,6 +48,7 @@ export function getUniqueTags(posts: CollectionEntry<"post">[]) {
 }
 
 /** returns a count of each unique tag - [[tagName, count], ...]
+ *  글이 많은 순이고, 글 수가 같으면 이름순이에요.
  *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
  *  */
 export function getUniqueTagsWithCount(posts: CollectionEntry<"post">[]): [string, number][] {
@@ -51,5 +57,5 @@ export function getUniqueTagsWithCount(posts: CollectionEntry<"post">[]): [strin
 			(acc, t) => acc.set(t, (acc.get(t) ?? 0) + 1),
 			new Map<string, number>(),
 		),
-	].sort((a, b) => b[1] - a[1]);
+	].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
 }

@@ -3,9 +3,11 @@ import { type CollectionEntry, getCollection } from "astro:content";
 import type { GetStaticPaths, Page } from "astro";
 import { Icon } from "astro-icon/components";
 import Note from "@/components/note/Note.astro";
+import PagePosition from "@/components/PagePosition.astro";
 import Pagination from "@/components/Paginator.astro";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
+import { getPagedTitle } from "@/utils/pagination";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const MAX_NOTES_PER_PAGE = 10;
@@ -15,49 +17,35 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 interface Props {
 	page: Page<CollectionEntry<"note">>;
-	uniqueTags: string[];
 }
 
 const { page } = Astro.props;
 
 const meta = {
 	description: "짧은 메모 모음",
-	title: "노트",
-};
-
-const paginationProps = {
-	...(page.url.prev && {
-		prevUrl: {
-			text: "← 이전 페이지",
-			url: page.url.prev,
-		},
-	}),
-	...(page.url.next && {
-		nextUrl: {
-			text: "다음 페이지 →",
-			url: page.url.next,
-		},
-	}),
+	title: getPagedTitle("노트", page),
 };
 ---
 
 <PageLayout meta={meta}>
 	<section>
-		<h1 class="page-title mb-8 flex items-center gap-3">
-			노트 <a class="tap text-accent" href="/notes/rss.xml" target="_blank">
+		<div class="mb-8 flex items-center gap-3">
+			<h1 class="page-title">노트</h1>
+			<a class="tap text-accent" href="/notes/rss.xml" target="_blank">
 				<span class="sr-only">RSS 피드</span>
 				<Icon aria-hidden="true" class="h-6 w-6" focusable="false" name="mdi:rss" />
 			</a>
-		</h1>
+			<div class="ms-auto"><PagePosition page={page} /></div>
+		</div>
 		<ul class="divide-muted/30 divide-y text-start" role="list">
 			{
 				page.data.map((note) => (
-					<li class="py-8 first:pt-0">
+					<li class="py-5 first:pt-0">
 						<Note note={note} as="h2" isPreview />
 					</li>
 				))
 			}
 		</ul>
-		<Pagination {...paginationProps} />
+		<Pagination page={page} />
 	</section>
 </PageLayout>

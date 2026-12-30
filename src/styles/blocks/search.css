@@ -82,12 +82,19 @@ dialog.pf-modal::backdrop {
 		align-self: flex-start;
 	}
 
+	.pf-result-excerpt,
 	.pf-heading-excerpt {
 		mark {
 			--pf-mark: var(--color-accent-2);
 			font-weight: var(--font-weight-semibold);
 		}
 	}
+}
+
+.search-kind {
+	margin-inline-end: 0.375rem;
+	font-size: 0.75rem;
+	color: var(--color-accent);
 }
 
 /* 데스크톱에서도 닫기 버튼을 보여 줘요. */

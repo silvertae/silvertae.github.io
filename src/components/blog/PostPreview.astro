@@ -23,7 +23,7 @@ const { description, draft, publishDate, tags, title } = post.data;
 	<FormattedDate date={publishDate} />
 	{
 		tags.length > 0 && (
-			<ul aria-label="태그" class="flex flex-wrap gap-x-3" role="list">
+			<ul aria-label="태그" class="flex flex-wrap gap-x-3 gap-y-2 [--tap-y:--spacing(1)]" role="list">
 				{tags.map((tag) => (
 					<li>
 						<a class="tap hover:text-accent inline-block py-1" href={`/tags/${tag}/`}>

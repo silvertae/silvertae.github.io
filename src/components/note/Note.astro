@@ -15,7 +15,7 @@ const { Content } = await render(note);
 <article
 	data-pagefind-body={isPreview ? undefined : true}
 >
-	<Tag class={isPreview ? "text-accent-2 text-lg leading-snug font-semibold text-balance" : "page-title"}>
+	<Tag class={isPreview ? "text-accent-2 text-lg leading-snug font-semibold text-balance" : "page-title"} data-pagefind-ignore>
 		{
 			isPreview ? (
 				<a class="hover:decoration-link underline-offset-4 hover:underline hover:decoration-2" href={`/notes/${note.id}/`}>
@@ -27,6 +27,7 @@ const { Content } = await render(note);
 		}
 	</Tag>
 	<FormattedDate
+		data-pagefind-ignore
 		class="text-muted mt-1 text-sm"
 		dateTimeOptions={{
 			hour: "numeric",
@@ -43,11 +44,11 @@ const { Content } = await render(note);
 	>
 		<Content />
 	</div>
-	{
-		!isPreview && (
-			<a class="tap text-muted hover:text-accent mt-12 inline-block" href="/notes/">
-				<span aria-hidden="true">←</span> 노트 목록
-			</a>
-		)
-	}
 </article>
+{
+	!isPreview && (
+		<a class="tap text-muted hover:text-accent mt-12 inline-block" href="/notes/">
+			<span aria-hidden="true">←</span> 노트 목록
+		</a>
+	)
+}

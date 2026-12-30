@@ -181,11 +181,12 @@
 	/* 보이는 크기는 그대로 두고 손가락으로 누르는 영역만 넓혀요. */
 	.tap {
 		position: relative;
+		/* 여러 줄로 놓인 링크는 --tap-y를 줄 간격의 절반 이하로 줄여 서로 겹치지 않게 해요. */
 
 		&::after {
 			content: "";
 			position: absolute;
-			inset: -0.625rem -0.375rem;
+			inset: calc(var(--tap-y, 0.625rem) * -1) -0.375rem;
 		}
 	}
 }

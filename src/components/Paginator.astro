@@ -1,27 +1,67 @@
 ---
-import type { PaginationLink } from "@/types";
+import type { Page } from "astro";
+import { getPageNumbers } from "@/utils/pagination";
 
 interface Props {
-	nextUrl?: PaginationLink;
-	prevUrl?: PaginationLink;
+	page: Page;
 }
 
-const { nextUrl, prevUrl } = Astro.props;
+const { page } = Astro.props;
+const { currentPage, lastPage } = page;
+
+// 2쪽부터는 주소 끝에 쪽 번호가 붙어요. (/posts/ -> /posts/2/)
+const { pathname } = Astro.url;
+const firstUrl = currentPage > 1 ? pathname.replace(/\d+\/?$/, "") : pathname;
+const getUrl = (n: number) => (n === 1 ? firstUrl : `${firstUrl}${n}/`);
+
+const stepClass = "hover:text-accent inline-flex min-h-11 items-center";
+const numberClass = "flex h-11 min-w-10 items-center justify-center rounded-sm tabular-nums";
 ---
 
 {
-	(prevUrl || nextUrl) && (
-		<nav class="mt-8 flex items-center gap-x-4">
-			{prevUrl && (
-				<a class="hover:text-accent me-auto py-2" href={prevUrl.url}>
-					{prevUrl.srLabel && <span class="sr-only">{prevUrl.srLabel}</span>}
-					{prevUrl.text ? prevUrl.text : "이전"}
+	lastPage > 1 && (
+		<nav
+			aria-label="페이지 이동"
+			class="mt-8 grid grid-cols-2 items-center gap-y-2 sm:grid-cols-[1fr_auto_1fr]"
+		>
+			{currentPage > 1 && (
+				<a class:list={[stepClass, "justify-self-start"]} href={getUrl(currentPage - 1)} rel="prev">
+					<span aria-hidden="true">←&nbsp;</span>이전<span class="sr-only"> 페이지</span>
 				</a>
 			)}
-			{nextUrl && (
-				<a class="hover:text-accent ms-auto py-2" href={nextUrl.url}>
-					{nextUrl.srLabel && <span class="sr-only">{nextUrl.srLabel}</span>}
-					{nextUrl.text ? nextUrl.text : "다음"}
+			<ul
+				class="col-span-2 row-start-1 flex justify-center sm:col-span-1 sm:col-start-2"
+				role="list"
+			>
+				{getPageNumbers(page).map((n) => (
+					<li>
+						{n === null ? (
+							<span aria-hidden="true" class:list={[numberClass, "text-muted"]}>
+								…
+							</span>
+						) : (
+							<a
+								aria-current={n === currentPage ? "page" : undefined}
+								class:list={[
+									numberClass,
+									"hover:text-accent underline-offset-6 aria-[current]:text-accent aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-2",
+								]}
+								href={getUrl(n)}
+							>
+								{n}
+								<span class="sr-only">쪽</span>
+							</a>
+						)}
+					</li>
+				))}
+			</ul>
+			{currentPage < lastPage && (
+				<a
+					class:list={[stepClass, "col-start-2 justify-self-end sm:col-start-3"]}
+					href={getUrl(currentPage + 1)}
+					rel="next"
+				>
+					다음<span class="sr-only"> 페이지</span><span aria-hidden="true">&nbsp;→</span>
 				</a>
 			)}
 		</nav>

@@ -3,10 +3,12 @@ import { render } from "astro:content";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { Icon } from "astro-icon/components";
 import PostPreview from "@/components/blog/PostPreview.astro";
+import PagePosition from "@/components/PagePosition.astro";
 import Pagination from "@/components/Paginator.astro";
 import { getAllPosts, getTagMeta, getUniqueTags } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
+import { getPagedTitle } from "@/utils/pagination";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const allPosts = await getAllPosts();
@@ -30,24 +32,10 @@ const tagMeta = await getTagMeta(tag);
 
 const TagContent = tagMeta ? (await render(tagMeta)).Content : null;
 
+const heading = tagMeta?.data.title ?? `#${tag}`;
 const meta = {
 	description: tagMeta?.data.description ?? `${tag} 태그가 달린 글`,
-	title: tagMeta?.data.title ?? `#${tag}`,
-};
-
-const paginationProps = {
-	...(page.url.prev && {
-		prevUrl: {
-			text: "← 이전 페이지",
-			url: page.url.prev,
-		},
-	}),
-	...(page.url.next && {
-		nextUrl: {
-			text: "다음 페이지 →",
-			url: page.url.next,
-		},
-	}),
+	title: getPagedTitle(heading, page),
 };
 ---
 
@@ -61,7 +49,11 @@ const paginationProps = {
 			<li aria-current="page" class=""><span aria-hidden="true">#</span>{tag}</li>
 		</ul>
 	</nav>
-	<h1 class="page-title">{tagMeta?.data.title ?? `#${tag}`}</h1>
+	<div class="flex items-baseline gap-3">
+		<h1 class="page-title">{heading}</h1>
+		<p class="text-muted text-sm whitespace-nowrap">글 {page.total}개</p>
+		<div class="ms-auto"><PagePosition page={page} /></div>
+	</div>
 	<div class="prose prose-base prose-cactus mt-2 mb-12 max-w-none">
 		{!TagContent && tagMeta?.data.description && <p>{tagMeta.data.description}</p>}
 		{TagContent && <TagContent />}
@@ -75,5 +67,5 @@ const paginationProps = {
 			))
 		}
 	</ul>
-	<Pagination {...paginationProps} />
+	<Pagination page={page} />
 </PageLayout>

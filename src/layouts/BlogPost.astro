@@ -36,7 +36,8 @@ const older = posts[position + 1];
 	}}
 >
 	<article class="grow break-words" data-pagefind-body>
-		<div id="blog-hero" class="mb-7 sm:mb-10"><Masthead content={post} readingTime={readingTime} /></div>
+		{/* 제목은 검색 결과에 따로 나오므로, 미리보기에는 본문만 나오게 해요. */}
+		<div id="blog-hero" class="mb-7 sm:mb-10" data-pagefind-ignore><Masthead content={post} readingTime={readingTime} /></div>
 		<div class="relative flex flex-col gap-6">
 			{!!headings.length && <TOC headings={headings} />}
 			<div
@@ -47,30 +48,34 @@ const older = posts[position + 1];
 			</div>
 		</div>
 	</article>
-	<nav aria-label="이어 읽기" class="border-muted/30 mt-14 border-t pt-6">
+	<nav aria-label="이어 읽기" class="border-muted/30 mt-14 border-t pt-3">
 		{
 			(newer || older) && (
-				<ul class="mb-6 grid gap-6 sm:grid-cols-2" role="list">
+				<ul class="mb-3 grid gap-x-6 sm:grid-cols-2" role="list">
 					{older && (
 						<li>
-							<span class="text-muted text-sm">이전 글</span>
-							<a class="text-accent-2 hover:text-accent block font-semibold" href={`/posts/${older.id}/`}>
-								{older.data.title}
+							<a class="group block py-3" href={`/posts/${older.id}/`}>
+								<span class="text-muted block text-sm">이전 글</span>
+								<span class="text-accent-2 group-hover:text-accent block font-semibold">
+									{older.data.title}
+								</span>
 							</a>
 						</li>
 					)}
 					{newer && (
 						<li class="sm:col-start-2 sm:text-end">
-							<span class="text-muted text-sm">다음 글</span>
-							<a class="text-accent-2 hover:text-accent block font-semibold" href={`/posts/${newer.id}/`}>
-								{newer.data.title}
+							<a class="group block py-3" href={`/posts/${newer.id}/`}>
+								<span class="text-muted block text-sm">다음 글</span>
+								<span class="text-accent-2 group-hover:text-accent block font-semibold">
+									{newer.data.title}
+								</span>
 							</a>
 						</li>
 					)}
 				</ul>
 			)
 		}
-		<div class="text-muted flex justify-between gap-4">
+		<div class="text-muted flex justify-between gap-4 pt-3">
 			<a class="tap hover:text-accent" href="/posts/"><span aria-hidden="true">←</span> 글 목록</a>
 			<a class="tap hover:text-accent" href="/rss.xml">RSS로 새 글 받기</a>
 		</div>

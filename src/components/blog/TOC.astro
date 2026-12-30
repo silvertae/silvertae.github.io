@@ -12,7 +12,7 @@ const { headings } = Astro.props;
 const toc = generateToc(headings);
 ---
 
-<div class="xl:absolute xl:inset-y-0 xl:start-full xl:ms-8 xl:w-52">
+<div class="xl:absolute xl:inset-y-0 xl:start-full xl:ms-8 xl:w-52" data-pagefind-ignore>
 	<details open data-toc class="xl:sticky xl:top-12">
 		<summary class="title hover:marker:text-accent cursor-pointer text-lg">목차</summary>
 		<nav class="ms-4 xl:w-full">
